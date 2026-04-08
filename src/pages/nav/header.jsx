@@ -33,9 +33,9 @@ function Header() {
         </li>
 
         <li>
-          <a href="#contact" className="text-light">
+          <Link to="/contect" className="text-light text-decoration-none">
             Contact
-          </a>
+          </Link>
         </li>
 
         {/* New Route */}

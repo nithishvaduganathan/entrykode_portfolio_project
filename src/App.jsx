@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Home from './pages/home';
 import Education from './pages/Education';
 import Header from './pages/nav/header';
-
+import Contect from './pages/contect';  
 import './App.css';
 
 function App() {
@@ -18,6 +18,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/education" element={<Education />} />
+          <Route path="/contect" element={<Contect />} />
+
         </Routes>
       </div>
     </Router>
