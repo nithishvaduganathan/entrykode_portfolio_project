@@ -6,12 +6,6 @@ import Education from './pages/Education';
 import Project from './pages/Project';
 import ProjectDetail from './pages/ProjectDetail';
 
-import Project from './pages/Project'; 
-import ProjectDetail from './pgit ages/ProjectDetail';
-
-import Project from './pages/Project';
-import ProjectDetail from './pages/ProjectDetail';
-
 import BlogDetail from './pages/BlogDetail';
 import Header from './pages/nav/header.jsx';
 

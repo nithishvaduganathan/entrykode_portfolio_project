@@ -253,7 +253,7 @@ const Home = () => {
           <Link to="/education" className="nav-link">
             Education
           </Link>
-          <a href="#" className="nav-link">Projects</a>
+          <a href="/projects" className="nav-link">Projects</a>
           <a href="#" className="nav-link">Contact</a>
         </div>
         <a href="#" className="nav-cta">Let's Talk →</a>
@@ -281,7 +281,7 @@ const Home = () => {
         </p>
 
         <div className="hero-actions">
-          <a href="#" className="btn-primary">View Projects →</a>
+          <a href="/projects" className="btn-primary">View Projects →</a>
           <a href="#" className="btn-ghost">Download CV</a>
         </div>
 
