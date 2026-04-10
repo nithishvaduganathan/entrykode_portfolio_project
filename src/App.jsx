@@ -1,29 +1,38 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 
 import Home from './pages/home';
 import Education from './pages/Education';
-import Header from './pages/nav/header';
-import Contect from './pages/contect';  
+import Project from './pages/Project';
+import ProjectDetail from './pages/ProjectDetail';
+import BlogDetail from './pages/BlogDetail';
+import Header from './pages/nav/header.jsx';
+
 import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0);
+function AppContent() {
+  const location = useLocation();
+  const hideHeader = location.pathname.startsWith("/projects/") || location.pathname.startsWith("/blog/");
 
   return (
-    <Router>
-      <div className="App">
-        <Header /> {/* stays always visible */}
+    <div className="App">
+      {!hideHeader && <Header />}
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/education" element={<Education />} />
-          <Route path="/contect" element={<Contect />} />
-
-        </Routes>
-      </div>
-    </Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/education" element={<Education />} />
+       <Route path="/projects" element={<Project />} />
+       <Route path="/projects/:id" element={<ProjectDetail />} />
+       <Route path="/blog/:id" element={<BlogDetail />} />
+      </Routes>
+    </div>
   );
 }
 
-export default App;
+function App() {
+  return (
+    <Router>
+      <AppContent />
+    </Router>
+  );
+} export default App;
+

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { Link } from "react-router-dom";
+
 const educationData = [
   {
     id: "school",
@@ -420,12 +422,21 @@ const Education = () => {
       <nav className="nav">
         <div className="nav-logo">Portfolio</div>
         <div className="nav-links">
+
           <a href="/" className="nav-link">Home</a>
           <a href="/education" className="nav-link active">Education</a>
           <a href="#" className="nav-link">Projects</a>
           <a href="#" className="nav-link">Contact</a>
         </div>
         <a href="#" className="nav-cta">Let's Talk →</a>
+=======
+          <Link to="/" className="nav-link">Home</Link>
+          <Link to="/education" className="nav-link active">Education</Link>
+          <Link to="/projects" className="nav-link">Projects</Link>
+          <Link to="#" className="nav-link">Contact</Link>
+        </div>
+        <Link to="#" className="nav-cta">Let's Talk →</Link>
+>>>>>>> 9f55fc0 (Add project detail pages and route updates)
       </nav>
 
       {/* HERO */}
