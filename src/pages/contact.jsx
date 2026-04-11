@@ -535,7 +535,7 @@ const Contact = () => {
             <div className="info-card">
               <div className="info-icon">📧</div>
               <div className="info-label">Email</div>
-              <div className="info-value">hello@portfolio.com</div>
+              <div className="info-value">jeeveetham@gmail.com</div>
               <div className="info-desc">
                 I'll respond within 24 hours
               </div>
