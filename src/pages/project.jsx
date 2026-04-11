@@ -189,43 +189,6 @@ const Project = () => {
           --glass-border: rgba(255,255,255,0.08);
         }
 
-        /* ─── NAV ─── */
-        .nav {
-          position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-          display: flex; align-items: center; justify-content: space-between;
-          padding: 20px 48px;
-          background: rgba(2,4,10,0.65);
-          backdrop-filter: blur(24px);
-          border-bottom: 1px solid var(--glass-border);
-          animation: slideDown 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
-        }
-        @keyframes slideDown { from{transform:translateY(-100%);opacity:0} to{transform:translateY(0);opacity:1} }
-        .nav-logo {
-          font-family:'Syne',sans-serif; font-size:22px; font-weight:800;
-          background:linear-gradient(135deg,var(--grad1),var(--grad2));
-          -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-        }
-        .nav-links { display:flex; gap:8px; align-items:center; }
-        .nav-link {
-          padding:9px 22px; border-radius:100px;
-          font-size:14px; font-weight:500; cursor:pointer; text-decoration:none;
-          transition:all .3s; color:rgba(255,255,255,0.55); border:1px solid transparent;
-        }
-        .nav-link:hover { color:#fff; background:var(--glass-bg); border-color:var(--glass-border); }
-        .nav-link.active {
-          color:#fff;
-          background:linear-gradient(135deg,rgba(108,99,255,.25),rgba(224,64,251,.15));
-          border-color:rgba(108,99,255,.4);
-        }
-        .nav-cta {
-          padding:9px 24px; border-radius:100px; border:none;
-          background:linear-gradient(135deg,var(--grad1),var(--grad2));
-          color:#fff; font-size:14px; font-weight:500;
-          cursor:pointer; text-decoration:none;
-          box-shadow:0 0 20px rgba(108,99,255,.4); transition:all .3s;
-        }
-        .nav-cta:hover { transform:scale(1.04); box-shadow:0 0 32px rgba(108,99,255,.6); }
-
         /* ─── HERO ─── */
         .hero {
           --mx:0px; --my:0px;
@@ -233,6 +196,7 @@ const Project = () => {
           display: flex; flex-direction:column; align-items:center; justify-content:center;
           text-align:center; padding:140px 24px 60px;
           position:relative; overflow:hidden;
+          margin-top: 60px;
         }
         .hero-orb { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; }
         .orb1 {
@@ -480,25 +444,55 @@ const Project = () => {
           color:rgba(255,255,255,.2); font-size:13px;
         }
 
-        @media(max-width:680px){
-          .nav{padding:16px 20px;}
-          .nav-links .nav-link:not(.active){display:none;}
+        @media(max-width:1024px){
+          .projects-section,.blog-section{padding:40px 24px 80px;}
+          .hero{padding:120px 24px 60px;}
+          .projects-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+          .blog-grid{grid-template-columns:repeat(2,1fr);}
+        }
+
+        @media(max-width:768px){
+          .hero{padding:100px 20px 40px;}
+          .hero-title{font-size:clamp(32px,5vw,56px);}
+          .hero-sub{font-size:15px;}
           .projects-section,.blog-section{padding:40px 20px 60px;}
+          .section-heading{font-size:clamp(24px,4vw,36px);}
           .projects-grid,.blog-grid{grid-template-columns:1fr;}
+          .project-card,.blog-card{padding:28px;}
+          .card-title{font-size:18px;}
+          .card-desc{font-size:13px;}
+          .tech-pill{font-size:11px;}
+          .card-link{font-size:13px;}
+          .card-excerpt{font-size:13px;}
+          .read-time{font-size:11px;}
+          .read-more{font-size:12px;}
+        }
+
+        @media(max-width:480px){
+          .hero{min-height:60vh;padding:80px 16px 30px;margin-top:60px;}
+          .hero-title{font-size:clamp(24px,4vw,40px);letter-spacing:-2px;}
+          .hero-sub{font-size:13px;line-height:1.5;}
+          .hero-eyebrow{padding:5px 12px;font-size:10px;}
+          .projects-section,.blog-section{padding:30px 16px 50px;}
+          .section-label{font-size:10px;margin-bottom:10px;}
+          .section-heading{font-size:clamp(20px,4vw,28px);}
+          .projects-grid,.blog-grid{gap:12px;}
+          .project-card,.blog-card{padding:20px;border-radius:16px;}
+          .card-icon{width:40px;height:40px;font-size:18px;}
+          .card-category,.card-date{font-size:10px;}
+          .card-year{font-size:11px;}
+          .card-title{font-size:15px;margin-bottom:10px;}
+          .card-desc{font-size:12px;margin-bottom:12px;}
+          .card-excerpt{font-size:12px;margin-bottom:12px;}
+          .tech-list{gap:6px;margin-bottom:16px;}
+          .tech-pill{padding:4px 10px;font-size:10px;}
+          .card-link{font-size:12px;}
+          .card-meta{flex-direction:column;align-items:flex-start;gap:10px;}
+          .read-time{font-size:10px;}
+          .read-more{font-size:11px;}
+          .footer{padding:24px 16px;font-size:11px;}
         }
       `}</style>
-
-      {/* NAV */}
-      <nav className="nav">
-        <div className="nav-logo">Portfolio</div>
-        <div className="nav-links">
-          <Link to="/" className="nav-link">Home</Link>
-          <Link to="/education" className="nav-link">Education</Link>
-          <Link to="/projects" className="nav-link active">Projects</Link>
-          <Link to="#" className="nav-link">Contact</Link>
-        </div>
-        <Link to="#" className="nav-cta">Let's Talk →</Link>
-      </nav>
 
       {/* HERO */}
       <section className="hero" ref={heroRef}>

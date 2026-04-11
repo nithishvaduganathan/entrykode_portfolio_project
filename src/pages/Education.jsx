@@ -134,50 +134,13 @@ const Education = () => {
           --glass-border: rgba(255,255,255,0.08);
         }
 
-        /* ─── NAV ─── */
-        .nav {
-          position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-          display: flex; align-items: center; justify-content: space-between;
-          padding: 20px 48px;
-          background: rgba(2,4,10,0.65);
-          backdrop-filter: blur(24px);
-          border-bottom: 1px solid var(--glass-border);
-          animation: slideDown 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
-        }
-        @keyframes slideDown { from{transform:translateY(-100%);opacity:0} to{transform:translateY(0);opacity:1} }
-        .nav-logo {
-          font-family:'Syne',sans-serif; font-size:22px; font-weight:800;
-          background:linear-gradient(135deg,var(--grad1),var(--grad2));
-          -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-        }
-        .nav-links { display:flex; gap:8px; align-items:center; }
-        .nav-link {
-          padding:9px 22px; border-radius:100px;
-          font-size:14px; font-weight:500; cursor:pointer; text-decoration:none;
-          transition:all .3s; color:rgba(255,255,255,0.55); border:1px solid transparent;
-        }
-        .nav-link:hover { color:#fff; background:var(--glass-bg); border-color:var(--glass-border); }
-        .nav-link.active {
-          color:#fff;
-          background:linear-gradient(135deg,rgba(108,99,255,.25),rgba(224,64,251,.15));
-          border-color:rgba(108,99,255,.4);
-        }
-        .nav-cta {
-          padding:9px 24px; border-radius:100px; border:none;
-          background:linear-gradient(135deg,var(--grad1),var(--grad2));
-          color:#fff; font-size:14px; font-weight:500;
-          cursor:pointer; text-decoration:none;
-          box-shadow:0 0 20px rgba(108,99,255,.4); transition:all .3s;
-        }
-        .nav-cta:hover { transform:scale(1.04); box-shadow:0 0 32px rgba(108,99,255,.6); }
-
-        /* ─── HERO ─── */
         .hero {
           --mx:0px; --my:0px;
           min-height: 60vh;
           display: flex; flex-direction:column; align-items:center; justify-content:center;
           text-align:center; padding:140px 24px 60px;
           position:relative; overflow:hidden;
+          margin-top: 60px;
         }
         .hero-orb { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; }
         .orb1 {
@@ -408,28 +371,55 @@ const Education = () => {
           color:rgba(255,255,255,.2); font-size:13px;
         }
 
-        @media(max-width:680px){
-          .nav{padding:16px 20px;}
-          .nav-links .nav-link:not(.active){display:none;}
+        @media(max-width:1024px){
+          .timeline-section,.achieve-section{padding:40px 24px 80px;}
+          .hero{padding:120px 24px 60px;}
+          .achieve-grid{grid-template-columns:repeat(2,1fr);}
+        }
+
+        @media(max-width:768px){
+          .hero{padding:100px 20px 40px;}
+          .hero-title{font-size:clamp(32px,5vw,56px);}
+          .hero-sub{font-size:15px;}
           .timeline-section,.achieve-section{padding:40px 20px 60px;}
+          .timeline-heading{font-size:clamp(24px,4vw,36px);}
           .cards-wrap{padding-left:0;}
           .spine{display:none;}
+          .edu-card{padding:28px;}
           .card-grade-row{flex-direction:column;align-items:flex-start;}
+          .achieve-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+          .achieve-card{padding:20px;}
+          .achieve-num{font-size:32px;}
+          .achieve-label{font-size:11px;}
+        }
+
+        @media(max-width:480px){
+          .hero{min-height:60vh;padding:80px 16px 30px;margin-top:60px;}
+          .hero-title{font-size:clamp(24px,4vw,40px);letter-spacing:-2px;}
+          .hero-sub{font-size:13px;line-height:1.5;}
+          .hero-eyebrow{padding:5px 12px;font-size:10px;}
+          .timeline-section,.achieve-section{padding:30px 16px 50px;}
+          .timeline-label{font-size:10px;margin-bottom:10px;}
+          .timeline-heading{font-size:clamp(20px,4vw,28px);margin-bottom:40px;}
+          .cards-wrap{gap:20px;}
+          .edu-card{padding:20px;border-radius:16px;}
+          .card-icon{width:40px;height:40px;font-size:18px;}
+          .card-badge{padding:3px 10px;font-size:10px;}
+          .card-year{font-size:11px;}
+          .card-inst{font-size:16px;margin-bottom:4px;}
+          .card-board{font-size:12px;}
+          .card-grade-row{gap:8px;margin-bottom:16px;}
+          .grade-num{font-size:28px;}
+          .grade-label{font-size:10px;}
+          .card-highlight{padding:6px 12px;font-size:12px;}
+          .subject-pill{padding:4px 10px;font-size:11px;}
+          .achieve-grid{grid-template-columns:1fr;gap:12px;}
+          .achieve-card{padding:16px;border-radius:14px;}
+          .achieve-num{font-size:24px;}
+          .achieve-label{font-size:10px;}
+          .footer{padding:24px 16px;font-size:11px;}
         }
       `}</style>
-
-      {/* NAV */}
-      <nav className="nav">
-        <div className="nav-logo">Portfolio</div>
-        <div className="nav-links">
-
-          <a href="/" className="nav-link">Home</a>
-          <a href="/education" className="nav-link active">Education</a>
-          <a href="/projects" className="nav-link">Projects</a>
-          <a href="#" className="nav-link">Contact</a>
-        </div>
-        <a href="#" className="nav-cta">Let's Talk →</a>
-        </nav>
 
       {/* HERO */}
       <section className="hero" ref={heroRef}>

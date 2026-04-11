@@ -39,52 +39,6 @@ const Home = () => {
           --glass-border: rgba(255,255,255,0.08);
         }
 
-        /* NAV */
-        .nav {
-          position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-          display: flex; align-items: center; justify-content: space-between;
-          padding: 20px 48px;
-          background: rgba(2,4,8,0.6);
-          backdrop-filter: blur(20px);
-          border-bottom: 1px solid var(--glass-border);
-          animation: slideDown 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
-        }
-        @keyframes slideDown {
-          from { transform: translateY(-100%); opacity: 0; }
-          to   { transform: translateY(0);    opacity: 1; }
-        }
-        .nav-logo {
-          font-family: 'Syne', sans-serif;
-          font-size: 22px; font-weight: 800;
-          background: linear-gradient(135deg, var(--grad1), var(--grad2));
-          -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-          letter-spacing: -0.5px;
-        }
-        .nav-links { display: flex; gap: 8px; align-items: center; }
-        .nav-link {
-          padding: 9px 22px; border-radius: 100px;
-          font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
-          cursor: pointer; text-decoration: none; transition: all 0.3s ease;
-          color: rgba(255,255,255,0.6); border: 1px solid transparent;
-        }
-        .nav-link:hover {
-          color: #fff; background: var(--glass-bg);
-          border-color: var(--glass-border);
-        }
-        .nav-link.active {
-          color: #fff;
-          background: linear-gradient(135deg, rgba(108,99,255,0.25), rgba(224,64,251,0.15));
-          border-color: rgba(108,99,255,0.4);
-        }
-        .nav-cta {
-          padding: 9px 24px; border-radius: 100px;
-          background: linear-gradient(135deg, var(--grad1), var(--grad2));
-          color: #fff; font-size: 14px; font-weight: 500;
-          cursor: pointer; text-decoration: none; border: none;
-          transition: all 0.3s ease; box-shadow: 0 0 20px rgba(108,99,255,0.4);
-        }
-        .nav-cta:hover { transform: scale(1.04); box-shadow: 0 0 30px rgba(108,99,255,0.6); }
-
         /* HERO */
         .hero {
           --mx: 0px; --my: 0px;
@@ -92,6 +46,7 @@ const Home = () => {
           display: flex; flex-direction: column; align-items: center; justify-content: center;
           text-align: center; padding: 120px 24px 80px;
           position: relative; overflow: hidden;
+          margin-top: 60px;
         }
         .hero-orb {
           position: absolute; border-radius: 50%;
@@ -243,21 +198,80 @@ const Home = () => {
           padding: 40px 48px; text-align: center;
           color: rgba(255,255,255,0.25); font-size: 13px;
         }
-      `}</style>
 
-      {/* NAV */}
-      <nav className="nav">
-        <div className="nav-logo">Portfolio</div>
-        <div className="nav-links">
-          <a href="#" className="nav-link active">Home</a>
-          <Link to="/education" className="nav-link">
-            Education
-          </Link>
-          <a href="/projects" className="nav-link">Projects</a>
-          <a href="#" className="nav-link">Contact</a>
-        </div>
-        <a href="#" className="nav-cta">Let's Talk →</a>
-      </nav>
+        @media (max-width: 1024px) {
+          .hero { padding: 100px 24px 60px; }
+          .section { padding: 80px 24px; }
+          .stats { flex-wrap: wrap; gap: 12px; padding: 0 24px; }
+          .stat-card { max-width: 160px; padding: 24px 16px; }
+          .stat-card:first-child { border-radius: 20px; }
+          .stat-card:last-child { border-radius: 20px; }
+          .stat-card:not(:first-child) { border-left: 1px solid var(--glass-border); }
+          .feature-grid { gap: 12px; }
+          .footer { padding: 32px 24px; }
+        }
+
+        @media (max-width: 768px) {
+          .hero {
+            min-height: 80vh;
+            padding: 100px 20px 40px;
+            margin-top: 60px;
+          }
+          .hero-title { font-size: clamp(36px, 6vw, 60px); }
+          .hero-sub { font-size: 15px; max-width: 100%; }
+          .hero-actions { gap: 12px; margin-top: 32px; }
+          .btn-primary, .btn-ghost { padding: 12px 24px; font-size: 13px; }
+          .stats { margin-top: 60px; padding: 0 16px; gap: 8px; }
+          .stat-card { max-width: 140px; padding: 20px 12px; }
+          .stat-num { font-size: 28px; }
+          .stat-label { font-size: 11px; }
+          .section { padding: 60px 20px; }
+          .section-title { font-size: clamp(24px, 4vw, 36px); }
+          .feature-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+          .feature-card { padding: 24px; border-radius: 16px; }
+          .footer { padding: 32px 20px; }
+        }
+
+        @media (max-width: 480px) {
+          .hero {
+            min-height: 70vh;
+            padding: 80px 16px 30px;
+            margin-top: 60px;
+          }
+          .hero-title { font-size: clamp(28px, 5vw, 44px); letter-spacing: -2px; }
+          .hero-sub { font-size: 13px; line-height: 1.5; }
+          .hero-badge { padding: 5px 12px; font-size: 11px; margin-bottom: 20px; }
+          .hero-actions { flex-direction: column; gap: 10px; margin-top: 24px; }
+          .btn-primary, .btn-ghost { padding: 11px 20px; font-size: 12px; width: 100%; }
+          .stats {
+            flex-direction: column;
+            margin-top: 40px;
+            gap: 8px;
+            padding: 0 12px;
+          }
+          .stat-card {
+            max-width: 100%;
+            width: 100%;
+            padding: 18px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border) !important;
+          }
+          .stat-card:first-child { border-radius: 12px !important; }
+          .stat-card:last-child { border-radius: 12px !important; }
+          .stat-num { font-size: 24px; }
+          .stat-label { font-size: 10px; margin-top: 4px; }
+          .section { padding: 40px 16px; }
+          .section-label { font-size: 11px; margin-bottom: 12px; }
+          .section-title { font-size: clamp(20px, 4vw, 28px); margin-bottom: 12px; }
+          .section-sub { font-size: 14px; }
+          .feature-grid { gap: 12px; margin-top: 28px; }
+          .feature-card { padding: 20px; border-radius: 14px; }
+          .feature-icon { width: 40px; height: 40px; font-size: 18px; margin-bottom: 12px; }
+          .feature-title { font-size: 15px; margin-bottom: 8px; }
+          .feature-desc { font-size: 13px; }
+          .footer { padding: 24px 16px; font-size: 12px; }
+        }
+      `}</style>
 
       {/* HERO */}
       <section className="hero" ref={heroRef}>

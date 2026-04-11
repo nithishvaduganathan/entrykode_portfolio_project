@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 
 import Home from './pages/home';
 import Education from './pages/Education';
-
+import Contact from './pages/contact';
 import Project from './pages/Project';
 import ProjectDetail from './pages/ProjectDetail';
 
@@ -22,9 +22,10 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/education" element={<Education />} />
-       <Route path="/projects" element={<Project />} />
-       <Route path="/projects/:id" element={<ProjectDetail />} />
-       <Route path="/blog/:id" element={<BlogDetail />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/projects" element={<Project />} />
+        <Route path="/projects/:id" element={<ProjectDetail />} />
+        <Route path="/blog/:id" element={<BlogDetail />} />
       </Routes>
     </div>
   );
